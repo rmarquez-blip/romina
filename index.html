@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dress-Amazing | Estudio de Colorimetría y Boutique 3D Realista</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- PANTALLA 1: PERFIL DE COLORIMETRÍA Y ANTROPOMETRÍA -->
+  <section id="onboarding-screen" class="screen active">
+    <div class="bg-decor">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="onboarding-container">
+      <header class="brand-header">
+        <div class="logo-badge">✨ ATELIER 3D REALISTA</div>
+        <h1 class="brand-title">Dress<span>-Amazing</span></h1>
+        <p class="brand-subtitle">Diagnóstico de colorimetría personal y boutique 3D con modelos anatómicos reales adaptados a tu cuerpo y estilo.</p>
+      </header>
+
+      <form id="profile-form" class="glass-card">
+        <div class="form-steps">
+          <!-- PASO 1: IDENTIDAD Y MEDIDAS REALES -->
+          <div class="form-section">
+            <h2><span class="step-num">1</span> Tu Perfil y Anatomía</h2>
+            <div class="grid-3">
+              <div class="input-group">
+                <label for="user-name">Tu Nombre</label>
+                <input type="text" id="user-name" placeholder="Ej. Camila, Sebastián..." required />
+              </div>
+
+              <div class="input-group">
+                <label for="user-gender">Género / Complexión del Modelo</label>
+                <select id="user-gender" required>
+                  <option value="femenino">Femenino (Boutique Pastel & Coral)</option>
+                  <option value="masculino">Masculino (Boutique Cobalto & Terracota)</option>
+                  <option value="unisex">No Binario / Andrógino (Boutique Neón & Lavanda)</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="body-type">Tipo de Silueta / Cuerpo</label>
+                <select id="body-type">
+                  <option value="equilibrado">Equilibrado / Reloj de Arena / Atlético</option>
+                  <option value="triangulo">Triángulo (Caderas más pronunciadas)</option>
+                  <option value="triangulo-inv">Triángulo Invertido (Hombros más anchos)</option>
+                  <option value="rectangulo">Rectángulo (Líneas rectas)</option>
+                  <option value="ovalado">Ovalado / Curvy</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2 mt-1">
+              <div class="input-group">
+                <label for="user-height">Estatura: <strong id="height-val">168 cm</strong></label>
+                <input type="range" id="user-height" min="145" max="205" value="168" />
+              </div>
+              <div class="input-group">
+                <label for="user-weight">Peso: <strong id="weight-val">64 kg</strong></label>
+                <input type="range" id="user-weight" min="42" max="145" value="64" />
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 2: COLORIMETRÍA -->
+          <div class="form-section">
+            <h2><span class="step-num">2</span> Tu Colorimetría y Rasgos Naturales</h2>
+            <div class="grid-3">
+              <div class="input-group">
+                <label>Tono y Subtono de Piel</label>
+                <div class="swatch-grid" id="skin-swatches">
+                  <button type="button" class="swatch active" data-value="clara-fria" style="background:#f7d7c8;">Clara Fría</button>
+                  <button type="button" class="swatch" data-value="clara-calida" style="background:#f2cca8;">Clara Cálida</button>
+                  <button type="button" class="swatch" data-value="media-calida" style="background:#d99e6e;">Media Cálida</button>
+                  <button type="button" class="swatch" data-value="media-oliva" style="background:#bd8c62;">Oliva</button>
+                  <button type="button" class="swatch" data-value="oscura-calida" style="background:#874f24;">Bronce</button>
+                  <button type="button" class="swatch" data-value="oscura-fria" style="background:#4f2e1c;">Ébano</button>
+                </div>
+                <input type="hidden" id="skin-tone" value="clara-fria" />
+              </div>
+
+              <div class="input-group">
+                <label for="eye-color">Color de Ojos</label>
+                <select id="eye-color">
+                  <option value="marron-oscuro">Marrón Oscuro / Negro</option>
+                  <option value="miel-avellana">Miel / Avellana / Ámbar</option>
+                  <option value="verde">Verde / Esmeralda</option>
+                  <option value="azul-gris">Azul / Gris Claro</option>
+                </select>
+              </div>
+
+              <div class="input-group">
+                <label for="hair-color">Color y Estilo de Cabello</label>
+                <select id="hair-color">
+                  <option value="negro">Negro Azabache / Castaño Oscuro</option>
+                  <option value="castano-calido">Castaño Dorado / Chocolate</option>
+                  <option value="rubio">Rubio Cenizo / Rubio Dorado</option>
+                  <option value="cobrizo">Cobrizo / Pelirrojo / Caoba</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 3: PREFERENCIAS Y GUSTOS -->
+          <div class="form-section">
+            <h2><span class="step-num">3</span> Verifica tus Gustos de Moda</h2>
+            <div class="chips-container" id="style-chips">
+              <label class="chip active">
+                <input type="checkbox" value="casual-chic" checked /> 👟 Casual Chic
+              </label>
+              <label class="chip">
+                <input type="checkbox" value="elegante" /> 🥂 Elegante / Gala
+              </label>
+              <label class="chip">
+                <input type="checkbox" value="urbano" /> 🧢 Urbano / Streetwear
+              </label>
+              <label class="chip">
+                <input type="checkbox" value="ejecutivo" /> 💼 Ejecutivo / Sastrería
+              </label>
+              <label class="chip">
+                <input type="checkbox" value="boho" /> 🌿 Bohemio / Fresco
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <div id="live-season-preview" class="season-pill">
+            🎨 Estación cromática: <strong>Invierno Brillante</strong>
+          </div>
+          <button type="submit" class="btn-primary">
+            Entrar a la Tienda 3D ➔
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: BOUTIQUE INTERACTIVA 3D CON MANIQUÍES REALISTAS -->
+  <section id="boutique-screen" class="screen">
+    <div id="canvas-container"></div>
+
+    <!-- HUD Superior -->
+    <header class="hud-top">
+      <div class="hud-brand">
+        <button id="btn-back-profile" class="btn-glass" title="Editar mis medidas y colorimetría">← Editar Datos</button>
+        <div class="hud-user-info">
+          <h2 id="hud-greeting">Boutique de Camila</h2>
+          <span id="hud-season-badge" class="badge-season">Estación: Invierno Brillante</span>
+        </div>
+      </div>
+
+      <div class="hud-palette-box">
+        <span class="palette-label">Tu Paleta Ideal:</span>
+        <div id="hud-swatches" class="hud-swatches"></div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-toggle-pose" class="btn-glass" title="Alternar rotación de pasarela en maniquíes">🔄 Rotar Modelos</button>
+        <button id="btn-cart" class="btn-accent">🛍️ Mi Selección (<span id="cart-count">0</span>)</button>
+      </div>
+    </header>
+
+    <!-- Selector rápido de Maniquíes y Controles de Cámara -->
+    <aside class="hud-mannequin-bar">
+      <div class="bar-title">Maniquíes en Exhibición (Haz clic para acercarte y personalizar):</div>
+      <div id="mannequin-quick-buttons" class="quick-btns"></div>
+      <div class="controls-hint">
+        🖱️ <strong>Arrastra</strong> para orbitar 360° • <strong>Rueda</strong> para hacer zoom de cerca • <strong>WASD / Flechas</strong> para caminar por toda la tienda
+      </div>
+    </aside>
+
+    <!-- Panel Lateral Derecho: Personalizador en Tiempo Real y Tiendas -->
+    <aside id="customizer-panel" class="customizer-panel hidden">
+      <div class="panel-header">
+        <div>
+          <span class="panel-tag" id="panel-outfit-style">OUTFIT RECOMENDADO #1</span>
+          <h3 id="panel-outfit-name">Sastrería Esmeralda</h3>
+        </div>
+        <button id="btn-close-panel" class="btn-close">✕</button>
+      </div>
+
+      <div class="panel-body">
+        <p id="panel-why-fits" class="why-box">
+          Este corte estiliza tu silueta y armoniza con tu subtono de piel.
+        </p>
+
+        <!-- Personalización de Prendas Ajustadas al Cuerpo del Maniquí -->
+        <div class="custom-group">
+          <h4>1. Personaliza el Outfit en Tiempo Real</h4>
+
+          <div class="control-row">
+            <label>Prenda Superior (Entallada a medida):</label>
+            <select id="select-top-style">
+              <option value="blazer">Blazer Sastre con Solapas y Camisa</option>
+              <option value="tshirt">Camiseta Ajustada Corte Anatómico</option>
+              <option value="crop">Top / Blusa Entallada Escote Cuadrado</option>
+              <option value="sweater">Suéter Cuello Alto Tejido Fino</option>
+            </select>
+          </div>
+          <div class="color-picker-row">
+            <span>Color Superior (Tu Paleta):</span>
+            <div id="top-color-options" class="mini-swatches"></div>
+          </div>
+
+          <div class="control-row mt-1">
+            <label>Prenda Inferior (Corte Anatómico):</label>
+            <select id="select-bottom-style">
+              <option value="trousers">Pantalón Sastre de Pinzas</option>
+              <option value="jeans">Jeans Tiro Alto Moldeador</option>
+              <option value="skirt">Falda Midi Plisada con Caída</option>
+              <option value="shorts">Bermuda Sastre / Shorts Entallados</option>
+            </select>
+          </div>
+          <div class="color-picker-row">
+            <span>Color Inferior (Tu Paleta):</span>
+            <div id="bottom-color-options" class="mini-swatches"></div>
+          </div>
+
+          <div class="control-row mt-1">
+            <label>Calzado y Accesorios:</label>
+            <select id="select-shoes-style">
+              <option value="sneakers">Zapatillas Urbanas de Cuero</option>
+              <option value="boots">Botines Estilizados</option>
+              <option value="heels">Zapatos de Vestir / Tacón</option>
+            </select>
+          </div>
+          <div class="color-picker-row">
+            <span>Color Calzado:</span>
+            <div id="shoes-color-options" class="mini-swatches"></div>
+          </div>
+        </div>
+
+        <!-- Dónde Conseguir las Prendas y Valor -->
+        <div class="custom-group">
+          <h4>2. Dónde Conseguir las Prendas y Valor</h4>
+          <div id="garment-list" class="garment-list"></div>
+          <div class="total-price-box">
+            <span>Valor Total del Outfit:</span>
+            <strong id="outfit-total-price">$145.00 USD</strong>
+          </div>
+        </div>
+
+        <button id="btn-add-outfit" class="btn-primary w-100">
+          + Guardar Outfit en Mi Selección
+        </button>
+      </div>
+    </aside>
+
+    <!-- Modal de Lista de Compras -->
+    <div id="cart-modal" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>🛍️ Tu Guía de Compras Personalizada</h3>
+          <button id="btn-close-cart" class="btn-close">✕</button>
+        </div>
+        <div id="cart-items-container" class="modal-body">
+          <p class="empty-msg">Aún no has guardado outfits. Haz clic en cualquier maniquí de la tienda para personalizarlo y añadirlo.</p>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-total">Total estimado: <strong id="cart-grand-total">$0.00 USD</strong></div>
+          <button id="btn-export-lookbook" class="btn-primary">📋 Copiar Lista de Tiendas</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden">¡Outfit guardado en tu lista!</div>
+  </section>
+
+  <!-- Three.js desde CDN confiable (sin instalaciones ni API keys) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/colorimetry.js"></script>
+  <script src="js/boutique3d.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
